@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Plus, Printer, Download } from 'lucide-react';
 import api from '../services/api';
@@ -6,7 +6,7 @@ import { StatusBadge, ScoreBadge } from '../components/Common';
 import Avatar from '../components/Avatar';
 import { useToast } from '../context/ToastContext';
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5050/api').replace(/\/api\/?$/, '');
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'https://client-management-system-api.onrender.com/api').replace(/\/api\/?$/, '');
 
 export default function ClientDetail() {
   const { id } = useParams();
@@ -63,11 +63,11 @@ export default function ClientDetail() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-x-8 gap-y-1 text-sm">
-          <span className="text-slate-400">Email</span><span>{client.email || '—'}</span>
-          <span className="text-slate-400">Phone</span><span>{client.phone || '—'}</span>
-          <span className="text-slate-400">Industry</span><span>{client.industry || '—'}</span>
-          <span className="text-slate-400">Location</span><span>{[client.city, client.state, client.country].filter(Boolean).join(', ') || '—'}</span>
-          <span className="text-slate-400">Assigned To</span><span>{client.assigned_employee_name || '—'}</span>
+          <span className="text-slate-400">Email</span><span>{client.email || 'â€”'}</span>
+          <span className="text-slate-400">Phone</span><span>{client.phone || 'â€”'}</span>
+          <span className="text-slate-400">Industry</span><span>{client.industry || 'â€”'}</span>
+          <span className="text-slate-400">Location</span><span>{[client.city, client.state, client.country].filter(Boolean).join(', ') || 'â€”'}</span>
+          <span className="text-slate-400">Assigned To</span><span>{client.assigned_employee_name || 'â€”'}</span>
         </div>
       </div>
 
@@ -94,7 +94,7 @@ export default function ClientDetail() {
           <ul className="space-y-2 max-h-72 overflow-y-auto">
             {client.communications.map((c) => (
               <li key={c.id} className="text-sm border-b border-slate-50 dark:border-slate-800 pb-2">
-                <span className="font-medium">{c.type}</span> — {c.notes}
+                <span className="font-medium">{c.type}</span> â€” {c.notes}
                 <p className="text-xs text-slate-400 mt-0.5">{new Date(c.communication_date).toLocaleString()}</p>
               </li>
             ))}
@@ -131,3 +131,4 @@ export default function ClientDetail() {
     </div>
   );
 }
+

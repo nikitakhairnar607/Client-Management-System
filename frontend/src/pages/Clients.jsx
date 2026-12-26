@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+﻿import { useEffect, useState, useCallback } from 'react';
 import { Plus, Search, Pencil, Trash2, Eye, MessageCircle, Download, FileDown, AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
@@ -16,9 +16,9 @@ const emptyForm = {
   date_of_birth: '', anniversary_date: '',
 };
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5050/api').replace(/\/api\/?$/, '');
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'https://client-management-system-api.onrender.com/api').replace(/\/api\/?$/, '');
 
-// wa.me deep link for one-click WhatsApp chat — strips everything but
+// wa.me deep link for one-click WhatsApp chat â€” strips everything but
 // digits and assumes an Indian mobile number (adds the 91 country code)
 // when the stored number doesn't already include one.
 function whatsappLink(phone) {
@@ -46,7 +46,7 @@ export default function Clients() {
   const [deleting, setDeleting] = useState(false);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 
-  // Duplicate-detection warning modal — populated when the backend's
+  // Duplicate-detection warning modal â€” populated when the backend's
   // check-duplicate / create-time 409 finds a matching email or phone.
   const [duplicateInfo, setDuplicateInfo] = useState(null);
 
@@ -98,7 +98,7 @@ export default function Clients() {
       await saveClient(form);
     } catch (err) {
       if (err.response?.status === 409 && err.response.data?.duplicate) {
-        // Don't close the form — show the duplicate warning with a "create
+        // Don't close the form â€” show the duplicate warning with a "create
         // anyway" escape hatch (force: true bypasses the backend's check).
         setDuplicateInfo(err.response.data.duplicate);
       } else {
@@ -232,11 +232,11 @@ export default function Clients() {
                       <span>{c.full_name}</span>
                     </div>
                   </td>
-                  <td>{c.company_name || '—'}</td>
-                  <td>{c.email || '—'}</td>
+                  <td>{c.company_name || 'â€”'}</td>
+                  <td>{c.email || 'â€”'}</td>
                   <td>
                     <div className="flex items-center gap-1.5">
-                      {c.phone || '—'}
+                      {c.phone || 'â€”'}
                       {wa && (
                         <a href={wa} target="_blank" rel="noreferrer" title="Chat on WhatsApp" className="text-emerald-500 hover:text-emerald-600">
                           <MessageCircle size={14} />
@@ -346,3 +346,4 @@ export default function Clients() {
     </div>
   );
 }
+

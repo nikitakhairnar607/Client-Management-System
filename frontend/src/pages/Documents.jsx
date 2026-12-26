@@ -1,11 +1,11 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+﻿import { useEffect, useState, useCallback, useRef } from 'react';
 import { Upload, Download, Trash2, FileText, Image as ImageIcon, File, UploadCloud } from 'lucide-react';
 import api from '../services/api';
 import Modal from '../components/Modal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { useToast } from '../context/ToastContext';
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5050/api').replace(/\/api\/?$/, '');
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'https://client-management-system-api.onrender.com/api').replace(/\/api\/?$/, '');
 
 function iconFor(type) {
   if (!type) return <File size={18} />;
@@ -85,7 +85,7 @@ export default function Documents() {
       >
         <UploadCloud size={32} className={dragActive ? 'text-primary-500' : 'text-slate-400'} />
         <p className="mt-2 text-sm font-medium">Drag & drop a file here, or click to browse</p>
-        <p className="text-xs text-slate-400 mt-1">PDF, DOCX, XLSX, JPG, or PNG — max 10MB.</p>
+        <p className="text-xs text-slate-400 mt-1">PDF, DOCX, XLSX, JPG, or PNG â€” max 10MB.</p>
       </div>
 
       <div className="flex justify-end">
@@ -105,8 +105,8 @@ export default function Documents() {
               return (
                 <tr key={d.id}>
                   <td className="flex items-center gap-2 font-medium">{iconFor(d.file_type)} {d.file_name}</td>
-                  <td>{d.category || '—'}</td>
-                  <td>{client?.full_name || '—'}</td>
+                  <td>{d.category || 'â€”'}</td>
+                  <td>{client?.full_name || 'â€”'}</td>
                   <td>{new Date(d.created_at).toLocaleDateString()}</td>
                   <td>
                     <div className="flex justify-end gap-1">
@@ -132,7 +132,7 @@ export default function Documents() {
               onChange={(e) => setForm({ ...form, file: e.target.files[0] })}
             />
             {form.file && <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Selected: {form.file.name}</p>}
-            <p className="text-xs text-slate-400 mt-1">PDF, DOCX, XLSX, JPG, or PNG — max 10MB.</p>
+            <p className="text-xs text-slate-400 mt-1">PDF, DOCX, XLSX, JPG, or PNG â€” max 10MB.</p>
           </div>
           <div>
             <label className="label">Link to Client (optional)</label>
@@ -154,3 +154,4 @@ export default function Documents() {
     </div>
   );
 }
+

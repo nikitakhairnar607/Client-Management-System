@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Rocket, Mail, Lock, Eye, EyeOff, Loader2, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5050/api').replace(/\/api\/?$/, '');
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'https://client-management-system-api.onrender.com/api').replace(/\/api\/?$/, '');
 
 export default function Login() {
   const { login, verifyOtp, loading, error } = useAuth();
@@ -14,7 +14,7 @@ export default function Login() {
   const [showPw, setShowPw] = useState(false);
   const [brand, setBrand] = useState({ company_name: 'Nexus CRM', company_logo: null });
 
-  // Set once login() reports requiresOtp — switches the form to the OTP step.
+  // Set once login() reports requiresOtp â€” switches the form to the OTP step.
   const [otpUserId, setOtpUserId] = useState(null);
   const [otpCode, setOtpCode] = useState('');
 
@@ -60,9 +60,9 @@ export default function Login() {
           </div>
           <div>
             <h2 className="text-3xl font-bold leading-tight mb-3">Manage every client relationship in one place.</h2>
-            <p className="text-white/80 text-sm">Leads, deals, invoices, tasks and support — a complete CRM running on your own local stack.</p>
+            <p className="text-white/80 text-sm">Leads, deals, invoices, tasks and support â€” a complete CRM running on your own local stack.</p>
           </div>
-          <p className="text-xs text-white/60">© {new Date().getFullYear()} {companyName}. All rights reserved.</p>
+          <p className="text-xs text-white/60">Â© {new Date().getFullYear()} {companyName}. All rights reserved.</p>
         </div>
 
         {/* Right form panel */}
@@ -93,7 +93,7 @@ export default function Login() {
                   </div>
                   <div className="relative">
                     <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input type={showPw ? 'text' : 'password'} required value={password} onChange={(e) => setPassword(e.target.value)} className="input pl-9 pr-9" placeholder="••••••••" />
+                    <input type={showPw ? 'text' : 'password'} required value={password} onChange={(e) => setPassword(e.target.value)} className="input pl-9 pr-9" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" />
                     <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
                       {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -161,3 +161,4 @@ export default function Login() {
     </div>
   );
 }
+
